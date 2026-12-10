@@ -26,7 +26,9 @@ function openModal(i) {
   // Web and UI/UX → use the modal
   document.getElementById('mCat').textContent = p.cat;
   document.getElementById('mTitle').textContent = p.title;
+  document.getElementById('mSub').textContent = p.subtitle || '';
   document.getElementById('mDesc').textContent = p.desc;
+  document.getElementById('mSections').innerHTML = buildModalSections(p.sections);
   document.getElementById('mTags').innerHTML = p.tags.map(t => `<span class="tag">${t}</span>`).join('');
 
   // Live link — only for web projects
@@ -45,6 +47,11 @@ function openModal(i) {
     } else {
       linkEl.innerHTML = `<span class="modal-live-unavailable">🔒 Not available to public</span>`;
     }
+  } else if (linkEl && p.links) {
+    linkEl.innerHTML = `<div class="modal-links">${p.links.map(l => {
+      const ext = l.url && l.url !== '#' ? ' target="_blank" rel="noopener"' : '';
+      return `<a href="${l.url}"${ext} class="modal-live-btn">${l.label}</a>`;
+    }).join('')}</div>`;
   } else if (linkEl) {
     linkEl.innerHTML = ''; // hide for uiux
   }
@@ -57,6 +64,25 @@ function openModal(i) {
   document.body.style.overflow = 'hidden';
 }
 
+// ── Builds optional detail sections (heading + text / list / screenshots)
+function buildModalSections(sections) {
+  if (!sections || !sections.length) return '';
+  return sections.map(s => {
+    let body = '';
+    if (s.text) body += `<p class="modal-section-text">${s.text}</p>`;
+    if (s.list) body += `<ul class="modal-section-list">${s.list.map(li => `<li>${li}</li>`).join('')}</ul>`;
+    if (s.figures) body += s.figures.map(f => `
+      <figure class="modal-figure">
+        <div class="modal-figure-img">
+          <img src="${f.src}" alt="${f.caption}" loading="lazy"
+            onerror="this.parentElement.innerHTML='<div class=work-img-placeholder>✦</div>'">
+        </div>
+        <figcaption>${f.caption}</figcaption>
+      </figure>`).join('');
+    return `<div class="modal-section"><h4 class="modal-section-heading">${s.heading}</h4>${body}</div>`;
+  }).join('');
+}
+
 // ── Opens the graphic design full gallery page
 function openGalleryPage(i) {
   const p = PROJECTS[i];
@@ -65,9 +91,10 @@ function openGalleryPage(i) {
   document.getElementById('graphicTags').innerHTML = p.tags.map(t => `<span class="tag">${t}</span>`).join('');
 
   const grid = document.getElementById('graphicGallery');
-  grid.innerHTML = p.images.map(src => `
-    <div class="gallery-page-item">
-      <img src="${src}" alt="${p.title}"
+  lbImages = p.images;
+  grid.innerHTML = p.images.map((src, n) => `
+    <div class="gallery-page-item" onclick="openLightbox(${n})">
+      <img src="${src}" alt="${p.title}" loading="lazy"
         onerror="this.parentElement.innerHTML='<div class=gallery-page-placeholder>✦</div>'">
     </div>
   `).join('');
@@ -83,11 +110,15 @@ function openVideoPage(i) {
   document.getElementById('videoTags').innerHTML = p.tags.map(t => `<span class="tag">${t}</span>`).join('');
 
   const grid = document.getElementById('videoGallery');
+  // Thumbnail + play button first; the YouTube player only loads on click
   grid.innerHTML = p.videoUrl ?
-    `<div class="gallery-page-video-wrap">
-        <iframe src="${p.videoUrl}" frameborder="0" allowfullscreen
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
-        </iframe>
+    `<div class="gallery-page-video-wrap video-facade" onclick="playVideo(this, '${p.videoUrl}')">
+        ${p.coverImage ? `<img src="${p.coverImage}" alt="${p.title}">` : ''}
+        <span class="video-play-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 24 24">
+            <polygon points="7 4 20 12 7 20"/>
+          </svg>
+        </span>
       </div>` :
     `<div class="gallery-page-placeholder" style="height:300px">
         🎬 Video coming soon
@@ -96,18 +127,79 @@ function openVideoPage(i) {
   go('video');
 }
 
+// ── Swaps a video thumbnail for the real embedded player
+function playVideo(wrap, url) {
+  const sep = url.includes('?') ? '&' : '?';
+  wrap.classList.remove('video-facade');
+  wrap.onclick = null;
+  wrap.innerHTML = `<iframe src="${url}${sep}autoplay=1&rel=0" frameborder="0" allowfullscreen
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
+    </iframe>`;
+}
+
+// ────────────────────────────────────────────
+//  GRAPHIC DESIGN LIGHTBOX
+// ────────────────────────────────────────────
+let lbImages = [];
+let lbIdx = 0;
+
+function openLightbox(n) {
+  lbIdx = n;
+  updateLightbox();
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function updateLightbox() {
+  document.getElementById('lightboxImg').src = lbImages[lbIdx];
+  document.getElementById('lbCount').textContent = (lbIdx + 1) + '/' + lbImages.length;
+  const multi = lbImages.length > 1 ? 'flex' : 'none';
+  document.getElementById('lbPrev').style.display = multi;
+  document.getElementById('lbNext').style.display = multi;
+}
+
+function stepLightbox(d) {
+  lbIdx = (lbIdx + d + lbImages.length) % lbImages.length;
+  updateLightbox();
+}
+
+function closeLightbox() {
+  const lb = document.getElementById('lightbox');
+  if (!lb.classList.contains('open')) return;
+  lb.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function initLightbox() {
+  document.getElementById('lbPrev').addEventListener('click', e => { e.stopPropagation(); stepLightbox(-1); });
+  document.getElementById('lbNext').addEventListener('click', e => { e.stopPropagation(); stepLightbox(1); });
+  document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+  document.getElementById('lightbox').addEventListener('click', e => {
+    if (e.target === document.getElementById('lightbox')) closeLightbox();
+  });
+  document.addEventListener('keydown', e => {
+    if (!document.getElementById('lightbox').classList.contains('open')) return;
+    if (e.key === 'ArrowLeft') stepLightbox(-1);
+    if (e.key === 'ArrowRight') stepLightbox(1);
+  });
+}
+
 function updateGallery() {
   const img = document.getElementById('modalImg');
+  const ph = document.getElementById('modalImgPlaceholder');
   const src = galImages[galIdx];
 
   if (!src) {
     img.style.display = 'none';
+    ph.style.display = 'none';
   } else {
     img.style.display = 'block';
-    img.src = src;
+    ph.style.display = 'none';
     img.onerror = () => {
-      img.style.background = 'var(--surface2)';
+      img.style.display = 'none';
+      ph.style.display = 'flex';
     };
+    img.src = src;
   }
 
   document.getElementById('galCount').textContent = (galIdx + 1) + '/' + galImages.length;
@@ -195,6 +287,7 @@ function initKeyboardEscape() {
     if (e.key === 'Escape') {
       closeWorksModal();
       closeBlogModal();
+      closeLightbox();
     }
   });
 }

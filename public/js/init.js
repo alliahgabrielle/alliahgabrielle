@@ -28,7 +28,8 @@ function buildWorksGrids() {
     web: [],
     automation: [],
     graphic: [],
-    video: []
+    video: [],
+    va: []
   };
   PROJECTS.forEach((p, i) => tabs[p.tab].push({
     ...p,
@@ -84,6 +85,7 @@ function buildWorksGrids() {
         <div class="work-card-body">
           <div class="work-cat">${p.cat}</div>
           <div class="work-title">${p.title}</div>
+          ${p.subtitle ? `<div class="work-subtitle">${p.subtitle}</div>` : ''}
           <div class="work-desc">${p.desc.split('\n')[0].substring(0, 120)}...</div>
           <div class="work-tags">${tagsHtml}</div>
         </div>

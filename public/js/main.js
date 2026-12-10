@@ -20,5 +20,6 @@ document.addEventListener('DOMContentLoaded', () => {
   // ── Modals & keyboard (from modals.js)
   initWorksModal();
   initBlogModal();
+  initLightbox();
   initKeyboardEscape();
 });
