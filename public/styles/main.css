@@ -1680,6 +1680,84 @@ CONTACT PAGE
 	}
 }
 
+.contact-title {
+	margin-bottom: 1.75rem
+}
+
+@media(max-width:768px) {
+	.contact-layout {
+		padding-top: clamp(3rem, 8vw, 5rem);
+		gap: 2.5rem
+	}
+}
+
+/* Desktop: fit the whole contact page (nav → footer) in one screen */
+@media(min-width:769px) {
+	#page-contact.active {
+		display: flex;
+		flex-direction: column;
+		min-height: 100vh;
+	}
+
+	#page-contact .contact-layout {
+		flex: 1;
+		width: 100%;
+		max-width: 1160px;
+		gap: clamp(2.5rem, 5vw, 5rem);
+		align-items: center;
+		padding: clamp(1.5rem, 4vh, 3rem) clamp(1.5rem, 6vw, 5rem);
+	}
+
+	#page-contact .contact-title {
+		font-size: clamp(2.8rem, 5vw, 4.5rem);
+		margin-bottom: clamp(1rem, 3vh, 1.75rem)
+	}
+
+	#page-contact .eyebrow {
+		margin-bottom: .9rem
+	}
+
+	#page-contact .contact-lead {
+		font-size: clamp(1.4rem, 2.4vw, 2rem);
+		margin-bottom: .9rem
+	}
+
+	#page-contact .contact-body {
+		margin-bottom: clamp(1.25rem, 3vh, 2rem)
+	}
+
+	#page-contact .social-row {
+		padding: .8rem 1.25rem
+	}
+
+	#page-contact .contact-form {
+		padding: clamp(1.25rem, 3vh, 1.75rem) 1.75rem
+	}
+
+	#page-contact .contact-form h3 {
+		margin-bottom: clamp(.75rem, 2vh, 1.25rem) !important
+	}
+
+	#page-contact .form-group {
+		margin-bottom: clamp(.7rem, 1.8vh, 1rem)
+	}
+
+	#page-contact .form-input,
+	#page-contact .form-textarea {
+		padding: .7rem 1rem
+	}
+
+	#page-contact .form-textarea {
+		min-height: clamp(80px, 12vh, 120px);
+		height: clamp(80px, 12vh, 120px)
+	}
+
+	#page-contact footer {
+		padding-top: 1.25rem;
+		padding-bottom: 1.25rem
+	}
+}
+
 .contact-lead {
 	font-family: var(--font-display);
 	font-size: clamp(1.8rem, 4vw, 3rem);
