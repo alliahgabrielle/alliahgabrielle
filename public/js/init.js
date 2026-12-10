@@ -50,7 +50,7 @@ function buildWorksGrids() {
     }
 
     grid.innerHTML = projs.map(p => {
-      // Use coverImage for graphic/video, otherwise first image
+      // Use coverImage for video, otherwise first image
       const thumbSrc = p.coverImage || (p.images && p.images[0]) || '';
 
       const imgHtml = thumbSrc ?
@@ -60,8 +60,8 @@ function buildWorksGrids() {
 
       const tagsHtml = p.tags.map(t => `<span class="tag">${t}</span>`).join('');
 
-      // Graphic and video get a "View Gallery" label on hover instead of arrow
-      const overlayLabel = (tab === 'graphic' || tab === 'video') ?
+      // Video gets a "View Gallery" label on hover instead of arrow
+      const overlayLabel = tab === 'video' ?
         `<div class="work-overlay-icon">
             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none"
               stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">

@@ -2338,16 +2338,7 @@ body.light .about-img-wrap img {
 	border-color: var(--ivory);
 }
 
-/* ── Graphic gallery grid */
-.gallery-page-grid {
-	/* Masonry: equal-width columns, each design keeps its natural height */
-	columns: 3 160px;
-	column-gap: 1.25rem;
-	padding: 2rem var(--page-px);
-	max-width: 1200px;
-	margin: 0 auto;
-}
-
+/* ── Graphic Design tab: masonry (equal-width columns, natural heights) */
 .works-masonry {
 	columns: 3 160px;
 	column-gap: 1.25rem;
@@ -2416,13 +2407,11 @@ body.light .about-img-wrap img {
 }
 
 /* ── Gallery pages: clear the fixed navbar */
-#page-graphic,
 #page-video {
 	padding-top: 68px;
 }
 
 /* ── Fix undefined --page-px variable */
-.gallery-page-grid,
 .gallery-page-videos {
 	padding: 2rem clamp(1.5rem, 6vw, 5rem) 4rem;
 }

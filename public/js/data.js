@@ -97,17 +97,6 @@ const PROJECTS = [
     //    tags: ['Figma', 'Adobe XD', 'Framer', 'Prototyping']
     //},
 
-    // ── Graphic Design projects (full page gallery)
-    //{
-    //    cat: 'Graphic Design',
-    //    tab: 'graphic',
-    //    title: 'Brand Identity – Sample Client',
-    //    coverImage: '',
-    //    images: [''],
-    //    desc: 'Logo, color palette, and brand guidelines for a startup.',
-    //    tags: ['Adobe Illustrator', 'Figma'],
-    //},
-
     // ── Video Editing projects (full page gallery)
     //{
     //    cat: 'Video Editing',

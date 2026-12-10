@@ -11,12 +11,6 @@ let galIdx = 0;
 function openModal(i) {
   const p = PROJECTS[i];
 
-  // Graphic design → go to full gallery page
-  if (p.tab === 'graphic') {
-    openGalleryPage(i);
-    return;
-  }
-
   // Video editing → go to full video page
   if (p.tab === 'video') {
     openVideoPage(i);
@@ -81,25 +75,6 @@ function buildModalSections(sections) {
       </figure>`).join('');
     return `<div class="modal-section"><h4 class="modal-section-heading">${s.heading}</h4>${body}</div>`;
   }).join('');
-}
-
-// ── Opens the graphic design full gallery page
-function openGalleryPage(i) {
-  const p = PROJECTS[i];
-  document.getElementById('graphicTitle').textContent = p.title;
-  document.getElementById('graphicDesc').textContent = p.desc;
-  document.getElementById('graphicTags').innerHTML = p.tags.map(t => `<span class="tag">${t}</span>`).join('');
-
-  const grid = document.getElementById('graphicGallery');
-  lbImages = p.images;
-  grid.innerHTML = p.images.map((src, n) => `
-    <div class="gallery-page-item" onclick="openLightbox(${n})">
-      <img src="${src}" alt="${p.title}" loading="lazy"
-        onerror="this.parentElement.innerHTML='<div class=gallery-page-placeholder>✦</div>'">
-    </div>
-  `).join('');
-
-  go('graphic');
 }
 
 // ── Opens the video editing full page
