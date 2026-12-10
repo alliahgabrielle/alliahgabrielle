@@ -2348,6 +2348,12 @@ body.light .about-img-wrap img {
 	margin: 0 auto;
 }
 
+.works-masonry {
+	columns: 3 160px;
+	column-gap: 1.25rem;
+	padding: 2.5rem clamp(1.5rem, 6vw, 5rem) clamp(4rem, 8vw, 7rem);
+}
+
 .gallery-page-item {
 	break-inside: avoid;
 	margin-bottom: 1.25rem;

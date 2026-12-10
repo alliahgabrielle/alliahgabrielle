@@ -37,6 +37,7 @@ function buildWorksGrids() {
   }));
 
   Object.entries(tabs).forEach(([tab, projs]) => {
+    if (tab === 'graphic') return; // built by buildGraphicGallery()
     const grid = document.getElementById('grid-' + tab);
     if (!grid) return;
 
@@ -92,6 +93,26 @@ function buildWorksGrids() {
       </div>`;
     }).join('');
   });
+}
+
+// ── Graphic Design tab: all designs in one masonry grid
+function buildGraphicGallery() {
+  const grid = document.getElementById('grid-graphic');
+  if (!grid) return;
+
+  if (!GRAPHICS.length) {
+    grid.innerHTML = `<div class="placeholder-card">
+      <span style="font-size:2.5rem">✦</span>
+      <p>Coming soon! Check back for updates.</p>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = GRAPHICS.map((g, n) => `
+    <div class="gallery-page-item" onclick="openGraphicLightbox(${n})">
+      <img src="${g.src}" alt="${g.title || 'Graphic design'}" loading="lazy"
+        onerror="this.parentElement.innerHTML='<div class=gallery-page-placeholder>✦</div>'">
+    </div>`).join('');
 }
 
 // ── Blog cards grid

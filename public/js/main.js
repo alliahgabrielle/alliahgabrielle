@@ -6,6 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // ── Build dynamic DOM sections (from data.js + init.js)
   buildTechRows();
   buildWorksGrids();
+  buildGraphicGallery();
   buildBlogs();
   buildCerts();
 

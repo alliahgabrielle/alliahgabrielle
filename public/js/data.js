@@ -119,27 +119,6 @@ const PROJECTS = [
     //    tags: ['CapCut', 'Adobe Premiere Pro'],
     //},
 
-    // ── SAMPLE Graphic Design project — placeholder images to preview the
-    //    masonry layout. Replace with real designs (or delete) when ready.
-    {
-        cat: 'Graphic Design',
-        tab: 'graphic',
-        title: 'Sample Design Collection',
-        coverImage: 'images/samples/graphic-1.svg',
-        images: [
-            'images/samples/graphic-1.svg',
-            'images/samples/graphic-4.svg',
-            'images/samples/graphic-3.svg',
-            'images/samples/graphic-2.svg',
-            'images/samples/graphic-5.svg',
-            'images/samples/graphic-6.svg',
-            'images/samples/graphic-7.svg',
-            'images/samples/graphic-8.svg',
-        ],
-        desc: 'Sample gallery showing how mixed-size designs (posts, stories, posters, banners) sit in the masonry layout. Click any design to view it full size.',
-        tags: ['Canva', 'Adobe Photoshop', 'Figma'],
-    },
-
     // ── SAMPLE Video Editing projects — placeholder thumbnails + an open-license
     //    sample video. Replace videoUrl with your unlisted YouTube embed links.
     {
@@ -160,6 +139,22 @@ const PROJECTS = [
         desc: 'Second sample video entry to preview how multiple video cards look in the grid.',
         tags: ['CapCut'],
     },
+];
+
+// ─────────────────────────────────────────────
+// Graphic Design — shown straight away as a masonry grid in the
+// Works → Graphic Design tab. Click opens the design full size.
+// SAMPLES: replace with your own designs, e.g.
+//   { src: 'images/graphics/cafe-menu.jpg', title: 'Cafe Menu' },
+const GRAPHICS = [
+    { src: 'images/samples/graphic-1.svg', title: 'Sample Instagram Post' },
+    { src: 'images/samples/graphic-4.svg', title: 'Sample Banner' },
+    { src: 'images/samples/graphic-3.svg', title: 'Sample Story Cover' },
+    { src: 'images/samples/graphic-2.svg', title: 'Sample Square Post' },
+    { src: 'images/samples/graphic-5.svg', title: 'Sample A4 Poster' },
+    { src: 'images/samples/graphic-6.svg', title: 'Sample Header' },
+    { src: 'images/samples/graphic-7.svg', title: 'Sample Carousel Slide' },
+    { src: 'images/samples/graphic-8.svg', title: 'Sample Menu Design' },
 ];
 
 // ─────────────────────────────────────────────

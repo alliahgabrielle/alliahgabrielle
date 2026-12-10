@@ -143,6 +143,11 @@ function playVideo(wrap, url) {
 let lbImages = [];
 let lbIdx = 0;
 
+function openGraphicLightbox(n) {
+  lbImages = GRAPHICS.map(g => g.src);
+  openLightbox(n);
+}
+
 function openLightbox(n) {
   lbIdx = n;
   updateLightbox();
