@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════
-//  init.js — DOM builders: tech rows, works grids, blogs, certs
+//  init.js — DOM builders: tech rows, works grids, certs
 // ═══════════════════════════════════════════
 
 // ── Tech stack marquee rows
@@ -112,40 +112,6 @@ function buildGraphicGallery() {
     <div class="gallery-page-item" onclick="openGraphicLightbox(${n})">
       <img src="${g.src}" alt="${g.title || 'Graphic design'}" loading="lazy"
         onerror="this.parentElement.innerHTML='<div class=gallery-page-placeholder>✦</div>'">
-    </div>`).join('');
-}
-
-// ── Blog cards grid
-function buildBlogs() {
-  const grid = document.getElementById('blogsGrid');
-  const emojis = ['✍️', '💻', '🌏', '🎨'];
-
-  grid.innerHTML = BLOGS.map((b, i) => `
-    <div class="blog-card" onclick="openBlog(${i})">
-      <div class="blog-card-img">
-        <div class="blog-img-placeholder"
-          style="background:linear-gradient(135deg,
-            hsl(${i * 45 + 10},30%,14%) 0%,
-            hsl(${i * 45 + 30},20%,10%) 100%)">
-          ${emojis[i] || '✦'}
-        </div>
-      </div>
-      <div class="blog-card-body">
-        <div class="blog-meta">
-          <span class="blog-tag">${b.tag}</span>
-          <span class="blog-date">${b.date}</span>
-        </div>
-        <div class="blog-title">${b.title}</div>
-        <div class="blog-excerpt">${b.excerpt}</div>
-        <button class="blog-read-more">
-          Read More
-          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="none"
-               stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <line x1="5" y1="12" x2="19" y2="12"/>
-            <polyline points="12 5 19 12 12 19"/>
-          </svg>
-        </button>
-      </div>
     </div>`).join('');
 }
 

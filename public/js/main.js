@@ -7,7 +7,6 @@ document.addEventListener('DOMContentLoaded', () => {
   buildTechRows();
   buildWorksGrids();
   buildGraphicGallery();
-  buildBlogs();
   buildCerts();
 
   // ── UI features (from ui.js)
@@ -20,7 +19,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ── Modals & keyboard (from modals.js)
   initWorksModal();
-  initBlogModal();
   initLightbox();
   initKeyboardEscape();
 });

@@ -216,58 +216,6 @@ const CERTS = [{
 ];
 
 // ─────────────────────────────────────────────
-const BLOGS = [{
-        tag: 'Development',
-        date: 'May 2025',
-        title: 'From Intern to Freelancer: My First Year in Tech',
-        excerpt: "Reflecting on my internship at Paramount, graduating from TUP, and stepping into freelance work — what I learned, what surprised me, and what's next.",
-        content: `<p>When I started my internship at Paramount Life and General Insurance Corp. in February 2025, I had no idea how much my perspective on software development would shift in just a few months.</p>
-<h3>The Internship</h3>
-<p>I was tasked with building a full E-Learning system from scratch — ASP.NET MVC backend, SQL database, Figma designs, and everything in between. It was the first time I'd built something that real people would actually use at work every day.</p>
-<p>The biggest lesson? Communication matters as much as code. Understanding what stakeholders need, translating that into a technical plan, and iterating based on feedback — that's the real work.</p>
-<h3>Graduation & Freelancing</h3>
-<p>After graduating in 2025, I decided to take the freelance path. It's been challenging and exhilarating. No two projects are the same, and every client teaches you something new about both design and human nature.</p>
-<p>If you're a new grad considering freelance — do it. Build your portfolio, say yes to projects that scare you a little, and trust that the skills you have are more valuable than you think. ♡</p>`
-    },
-    {
-        tag: 'Design',
-        date: 'April 2025',
-        title: 'Why I Fell in Love With Front-End Development',
-        excerpt: "CSS animations, hover states, micro-interactions — the moment I realized front-end isn't just \"making things pretty,\" it's crafting emotion through interaction.",
-        content: `<p>There's a moment every front-end developer remembers — the first time you wrote a CSS transition and watched something glide smoothly across the screen. For me, that was it. I was hooked.</p>
-<h3>More Than Aesthetics</h3>
-<p>Front-end development gets dismissed sometimes as "just styling." But what I've come to understand is that front-end is really about <em>empathy</em>. Every margin, every animation delay, every hover state is a decision about how a human being will feel while using what you built.</p>
-<h3>The Details Matter</h3>
-<p>I've spent hours tweaking button border-radius, adjusting line-height, and testing scroll behavior. And I'd do it again. Because when someone uses a website and thinks "this just feels right" — that feeling came from somewhere. It came from a developer who cared about the details. ♡</p>`
-    },
-    {
-        tag: 'Life',
-        date: 'March 2025',
-        title: 'Learning Korean While Learning to Code: Parallel Journeys',
-        excerpt: "Both coding and language learning require the same core skill: comfort with not knowing yet. Here's what Duolingo taught me about debugging.",
-        content: `<p>I've been studying Korean for about two years now, alongside my computer science degree. At first, these felt like completely separate pursuits. Then I started noticing the parallels.</p>
-<h3>Syntax Is Syntax</h3>
-<p>Korean grammar has particles that mark subject, object, topic — strict rules with exceptions everywhere. Sound familiar? Every programming language has its own syntax quirks. The skill of learning both is the same: pattern recognition and patience.</p>
-<h3>Comfort with Confusion</h3>
-<p>The hardest part of learning anything new is being okay with not understanding yet. When I don't understand a Korean sentence or a JavaScript error, the answer is the same: slow down, break it apart, look it up, try again.</p>
-<p>Language learning made me a more patient debugger. And debugging made me a more persistent language learner. They're more connected than I ever expected. ♡</p>`
-    },
-    {
-        tag: 'Tools',
-        date: 'February 2025',
-        title: 'My Figma Workflow: From Blank Canvas to Handoff',
-        excerpt: 'How I structure my Figma files, use components and variants, and create handoff-ready designs that developers actually love working with.',
-        content: `<p>Figma is my favorite tool. There, I said it. And after over a year of using it seriously — for wireframes, high-fidelity mockups, and design systems — I've developed a workflow I'm genuinely proud of.</p>
-<h3>Start With Structure</h3>
-<p>I always start with a page called "📐 Structure" where I define the design system: colors, typography, spacing tokens, and base components. This takes time upfront but saves hours later.</p>
-<h3>Components First</h3>
-<p>Every repeating element — buttons, cards, form inputs — gets turned into a component with variants early on. This makes it easy to make global changes and keeps the design consistent across screens.</p>
-<h3>Handoff Notes</h3>
-<p>When working with developers (including myself), I add notes directly in Figma: exact spacing values, interaction descriptions, hover states. Good design isn't just visual — it's documented. ♡</p>`
-    }
-];
-
-// ─────────────────────────────────────────────
 const TECH_ROW1 = [{
         name: 'React',
         img: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg'

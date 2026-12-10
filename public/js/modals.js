@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════
-//  modals.js — Works modal (gallery), Blog modal, Cert accordion
+//  modals.js — Works modal (gallery), Cert accordion
 // ═══════════════════════════════════════════
 
 // ────────────────────────────────────────────
@@ -213,34 +213,6 @@ function initWorksModal() {
 }
 
 // ────────────────────────────────────────────
-//  BLOG MODAL
-// ────────────────────────────────────────────
-function openBlog(i) {
-  const b = BLOGS[i];
-
-  document.getElementById('bmTag').textContent = b.tag;
-  document.getElementById('bmDate').textContent = b.date;
-  document.getElementById('bmTitle').textContent = b.title;
-  document.getElementById('bmContent').innerHTML = b.content;
-
-  document.getElementById('blogModal').classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
-
-function closeBlogModal() {
-  document.getElementById('blogModal').classList.remove('open');
-  document.body.style.overflow = '';
-}
-
-function initBlogModal() {
-  document.getElementById('blogModalClose').addEventListener('click', closeBlogModal);
-
-  document.getElementById('blogModal').addEventListener('click', e => {
-    if (e.target === document.getElementById('blogModal')) closeBlogModal();
-  });
-}
-
-// ────────────────────────────────────────────
 //  CERT ACCORDION (acts like an inline modal)
 // ────────────────────────────────────────────
 function toggleCert(i) {
@@ -266,7 +238,6 @@ function initKeyboardEscape() {
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') {
       closeWorksModal();
-      closeBlogModal();
       closeLightbox();
     }
   });

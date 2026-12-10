@@ -41,7 +41,6 @@
         <ul class="nav-links">
             <li><a href="#home" onclick="go('home')" data-page="home" class="active">Home</a></li>
             <li><a href="#works" onclick="go('works')" data-page="works">Works</a></li>
-            <li><a href="#blogs" onclick="go('blogs')" data-page="blogs">Blog</a></li>
             <li><a href="#about" onclick="go('about')" data-page="about">About</a></li>
             <li><a href="#exp" onclick="go('exp')" data-page="exp">Experience</a></li>
             <li><a href="#contact" onclick="go('contact')" data-page="contact">Contact</a></li>
@@ -80,7 +79,6 @@
         </button>
         <button style = "margin-top: 70px;" onclick="go('home');closeMob()">Home</button>
         <button onclick="go('works');closeMob()">Works</button>
-        <button onclick="go('blogs');closeMob()">Blog</button>
         <button onclick="go('about');closeMob()">About</button>
         <button onclick="go('exp');closeMob()">Experience</button>
         <button onclick="go('contact');closeMob()">Contact</button>
@@ -305,42 +303,6 @@
         <footer>
             <p>© 2025 Alliah Gabrielle. All rights reserved.</p><span class="f-logo">Gab.</span>
         </footer>
-    </div>
-
-    <!-- ══════════════════════════════════════
-            BLOGS PAGE
-            ══════════════════════════════════════ -->
-    <div id="page-blogs" class="page">
-        <section class="section" style="padding-bottom:0">
-            <div class="container">
-                <div class="eyebrow">Thoughts &amp; Ideas</div>
-                <h1 class="h-display" style="margin-bottom:1rem">The <em>Blog</em></h1>
-                <p class="body-sm" style="max-width:500px">Musings on code, design, creativity, and life as a developer.
-                    ♡</p>
-            </div>
-        </section>
-        <div class="blogs-grid" id="blogsGrid"></div>
-        <footer>
-            <p>© 2025 Alliah Gabrielle. All rights reserved.</p><span class="f-logo">Gab.</span>
-        </footer>
-    </div>
-
-    <!-- Blog Modal -->
-    <div class="modal-backdrop" id="blogModal">
-        <div class="modal" style="max-width:720px">
-            <button class="modal-close" id="blogModalClose">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" stroke="currentColor"
-                    stroke-width="2" viewBox="0 0 24 24">
-                    <line x1="18" y1="6" x2="6" y2="18" />
-                    <line x1="6" y1="6" x2="18" y2="18" /></svg>
-            </button>
-            <div class="blog-modal-body">
-                <div id="bmTag" class="blog-tag" style="display:inline-block;margin-bottom:.75rem"></div>
-                <div id="bmDate" class="blog-modal-date"></div>
-                <h2 id="bmTitle" class="blog-modal-title"></h2>
-                <div id="bmContent" class="blog-modal-content"></div>
-            </div>
-        </div>
     </div>
 
     <!-- ══════════════════════════════════════
