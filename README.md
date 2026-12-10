@@ -14,10 +14,7 @@ I'm an aspiring full-stack developer currently expanding my skills in both front
 
 📫 **Let’s connect:**<br>
 - Email: alliahgabriellegalang@gmail.com<br>
-- Website: [alliahgabrielle.vercel.app](https://alliahgabrielle.vercel.app/)<br>
-- Facebook: [Alliah Gabrielle](https://facebook.com/alliahgabriell3)<br>
-- Instagram: [@alliahgabrielle_](https://instagram.com/alliahgabrielle_)<br>
-- X: [@alliahgabriell3](https://twitter.com/alliahgabriell3)<br><br>
+- Website: [alliahgabrielle.vercel.app](https://alliahgabrielle.vercel.app/)<br><br>
 
 ✨ **Fun fact:** I love books, cozy cafes, matcha, and coding to Mariah Carey playlists ☕📖💻<br>
 
