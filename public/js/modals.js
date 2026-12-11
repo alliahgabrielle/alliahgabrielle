@@ -31,15 +31,22 @@ function openModal(i) {
   if (linkEl && p.links) {
     linkEl.innerHTML = buildModalLinks(p.links);
   } else if (p.tab === 'web' && linkEl) {
-    if (p.link) {
-      linkEl.innerHTML = `<a href="${p.link}" target="_blank" rel="noopener" class="modal-live-btn">
-        View Live
-        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="none" stroke="currentColor"
+    const liveIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="none" stroke="currentColor"
           stroke-width="2.5" viewBox="0 0 24 24">
           <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
           <polyline points="15 3 21 3 21 9"/>
           <line x1="10" y1="14" x2="21" y2="3"/>
-        </svg>
+        </svg>`;
+    if (p.link && p.link.startsWith('[')) {
+      // Link still a [PLACEHOLDER] → same button, greyed out and not clickable
+      linkEl.innerHTML = `<span class="modal-live-btn modal-live-btn-disabled" title="Link coming soon">
+        View Live
+        ${liveIcon}
+      </span>`;
+    } else if (p.link) {
+      linkEl.innerHTML = `<a href="${p.link}" target="_blank" rel="noopener" class="modal-live-btn">
+        View Live
+        ${liveIcon}
       </a>`;
     } else {
       linkEl.innerHTML = `<span class="modal-live-unavailable">🔒 Not available to public</span>`;
@@ -87,11 +94,9 @@ function buildModalSections(sections) {
 }
 
 // ── Builds the button row for projects with a links list.
-//    A url still written as a [PLACEHOLDER] shows as a disabled button;
-//    hideIf hides the button when the url equals that value (e.g. 'private repo').
+//    A url still written as a [PLACEHOLDER] shows as a disabled button.
 function buildModalLinks(links) {
   const html = links
-    .filter(l => !(l.hideIf && l.url === l.hideIf))
     .map(l => {
       if (!l.url || l.url.startsWith('[')) {
         return `<span class="modal-live-btn modal-live-btn-disabled" title="Link coming soon">${l.label}</span>`;

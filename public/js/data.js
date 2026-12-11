@@ -9,14 +9,14 @@ const PROJECTS = [
     // a project above Impackful K9, update those numbers too.
 
     // ── Ieru
-    //    TO FILL IN: [LIVE URL], [GITHUB URL or "private repo"], [SCREENSHOTS]
-    //    • Live site: replace '[LIVE URL]' below (e.g. https://learn-with-ieru.pages.dev)
-    //    • Code: replace '[GITHUB URL or "private repo"]' with the GitHub URL,
-    //      or with exactly 'private repo' to hide the "View code" button.
+    //    TO FILL IN: [LIVE URL], [SCREENSHOTS]
+    //    • Live site: replace '[LIVE URL]' below (e.g. https://learn-with-ieru.pages.dev).
+    //      Until then the "View Live" button shows greyed out.
     //    • [SCREENSHOTS]: add these files to public/assets/works/ieru/
     //      (hero.png, dashboard.png, lesson.png, kana.png, jlpt-results.png, dark-mode.png)
     {
         cat: 'Full-Stack',
+        link: '[LIVE URL]',
         tab: 'web',
         title: 'Ieru',
         subtitle: 'Learn Japanese by saying it out loud.',
@@ -87,10 +87,6 @@ const PROJECTS = [
                     '<strong>Testing &amp; tooling:</strong> Node\'s built-in test runner for engine unit tests (scheduler, answer checking, course logic); Playwright for end-to-end checks and screenshots in light and dark mode; GitHub Actions (scheduled keep-alive job); Git/GitHub pull-request workflow.'
                 ]
             }
-        ],
-        links: [
-            { label: 'Visit live site', url: '[LIVE URL]' },
-            { label: 'View code', url: '[GITHUB URL or "private repo"]', hideIf: 'private repo' }
         ],
         tags: ['JavaScript', 'Vite', 'HTML/CSS', 'Design systems', 'Accessibility', 'PWA', 'Web Speech API', 'Supabase', 'PostgreSQL', 'Row Level Security', 'Auth / OAuth', 'Edge Functions (Deno)', 'Cloudflare Pages', 'Sentry', 'Playwright', 'Unit testing', 'UX/UI design', 'Product design', 'Content design (Japanese curriculum)']
     },
@@ -191,9 +187,6 @@ const PROJECTS = [
                 small: true,
                 text: 'City data © GeoNames (CC BY 4.0) · Country shapes: Natural Earth · Earth imagery: NASA Blue Marble / Black Marble · Globe: globe.gl'
             }
-        ],
-        links: [
-            { label: 'Try it live', url: 'https://stampedbygab.vercel.app' }
         ],
         tags: ['Web app', 'JavaScript', 'WebGL', 'three.js', 'globe.gl', 'WebCodecs', 'Canvas', 'Vite', 'Vercel', 'data visualization', 'maps', 'travel', 'video generation', 'privacy-first', 'mobile-first', 'Philippines']
     },
