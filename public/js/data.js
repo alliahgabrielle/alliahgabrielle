@@ -4,6 +4,201 @@
 
 const PROJECTS = [
     // ── Web Development
+    // NOTE: the home page "Selected Projects" cards open projects by their
+    // position in this list (openModal(n) in index.html). If you add or move
+    // a project above Impackful K9, update those numbers too.
+
+    // ── Ieru
+    //    TO FILL IN: [LIVE URL], [GITHUB URL or "private repo"], [SCREENSHOTS]
+    //    • Live site: replace '[LIVE URL]' below (e.g. https://learn-with-ieru.pages.dev)
+    //    • Code: replace '[GITHUB URL or "private repo"]' with the GitHub URL,
+    //      or with exactly 'private repo' to hide the "View code" button.
+    //    • [SCREENSHOTS]: add these files to public/assets/works/ieru/
+    //      (hero.png, dashboard.png, lesson.png, kana.png, jlpt-results.png, dark-mode.png)
+    {
+        cat: 'Full-Stack',
+        tab: 'web',
+        title: 'Ieru',
+        subtitle: 'Learn Japanese by saying it out loud.',
+        images: [
+            'assets/works/ieru/hero.png',          // [SCREENSHOTS] phone mockup of a speaking question
+            'assets/works/ieru/dashboard.png',     // [SCREENSHOTS] dashboard
+            'assets/works/ieru/lesson.png',        // [SCREENSHOTS] lesson grammar note
+            'assets/works/ieru/kana.png',          // [SCREENSHOTS] kana chart
+            'assets/works/ieru/jlpt-results.png',  // [SCREENSHOTS] JLPT mock exam results
+            'assets/works/ieru/dark-mode.png'      // [SCREENSHOTS] dark mode
+        ],
+        galleryFit: 'contain',
+        desc: `Ieru is a Japanese learning web app where you speak every answer out loud instead of tapping. It pairs plain-language grammar lessons with Anki-style spaced repetition, free hiragana and katakana courses, and timed JLPT mock exams.`,
+        sections: [
+            {
+                meta: [
+                    { label: 'Role', value: 'Solo product designer and full-stack developer: product, UX/UI, content, front end, database, security, deployment' },
+                    { label: 'Timeline', value: 'June 2026 – present, launched December 2026' },
+                    { label: 'Type', value: 'Progressive web app (installable, works on phone and desktop)' },
+                    { label: 'Status', value: 'Live. Free core, with paid JLPT courses being prepared' }
+                ]
+            },
+            {
+                heading: 'Overview',
+                text: [
+                    'Ieru (言える) is Japanese for "can say" or "able to say it." I designed and built it on my own, from the product idea and curriculum to the database, security and deployment.',
+                    'Most language apps let you tap your way through lessons, so learners can recognise Japanese but freeze when they have to say it. Ieru flips that: every practice question is answered by speaking, using the browser\'s speech recognition, or by typing in kana or romaji as a fallback. Each lesson explains the grammar first in plain English with examples, then drills it. Everything you learn becomes a flashcard scheduled with an Anki-style spaced repetition algorithm, so reviews come back right before you\'d forget them.',
+                    'Learners can start as a guest with no sign-up. Their progress is kept in the browser and moves to their account if they register later. Daily goals, XP and streaks build a habit, and a dashboard shows what\'s due, accuracy and progress through the course path.',
+                    'It works as an installable app on phone and desktop today. A native iOS and Android release is planned, and a waitlist is open for it.'
+                ]
+            },
+            {
+                heading: 'Features',
+                list: [
+                    '<strong>Speak-to-answer practice:</strong> Japanese speech recognition (Web Speech API, <code>ja-JP</code>) with answer checking. The checker normalises kana, katakana and romaji, and accepts accepted variants. Typed input is always available as a fallback.',
+                    '<strong>Grammar-first lessons:</strong> 30 lessons across 7 units (verbs, particles, everyday phrases, numbers, adjectives, te-form, wants), with about 300 practice cards and explanation notes.',
+                    '<strong>Spaced repetition:</strong> my own implementation of an SM-2 (Anki-style) scheduler with Again / Hard / Good / Easy ratings, ease factors, lapses and due queues. Written as pure functions with unit tests.',
+                    '<strong>Free hiragana &amp; katakana track:</strong> study hiragana only, katakana only, or both combined (45 sets). Multiple-choice options deliberately include look-alike characters (シ/ツ, ソ/ン).',
+                    '<strong>Kanji track:</strong> kanji sets that unlock as the learner progresses through the main course.',
+                    '<strong>JLPT prep (N5–N1):</strong> paid course pages with timed mock exams that mirror the real test sections. They include listening questions read by text-to-speech with limited replays, scoring per section, a pass/fail result, retakes that draw different questions, and an answer review with explanations. The N5 question bank has 108 questions.',
+                    '<strong>Accounts &amp; sync:</strong> email/password and Google sign-in, cross-device sync, guest mode with migration of guest progress into a new account, and in-app account deletion.',
+                    '<strong>Promo/course codes:</strong> redeemable codes that unlock Premium or a JLPT course, validated server-side.',
+                    '<strong>Habit features:</strong> daily XP goals, streaks, retention stats.',
+                    '<strong>"Report a problem":</strong> in-app feedback for wrong answers, audio issues, bugs or ideas. It records which lesson or question the learner was on.',
+                    '<strong>Phone app waitlist:</strong> learners leave their email to be told when the App Store / Google Play apps launch.',
+                    '<strong>Design:</strong> light, dark and system themes; mobile-first; accessible (keyboard focus handling, ARIA roles, contrast-checked colour tokens); installable PWA with a service worker.'
+                ]
+            },
+            {
+                heading: 'Challenges & Solutions',
+                list: [
+                    '<strong>Security by default:</strong> every table uses Row Level Security, so users can only read or write their own rows. Paid access (Premium, JLPT courses) can only be granted server-side, and promo codes are checked in a locked-down database function with attempt limits. I later revoked every database privilege the app doesn\'t use as a second line of defence, and only the public anon key ever reaches the browser.',
+                    '<strong>Offline-friendly guest mode:</strong> a single store interface with two backends, local (browser storage) and remote (Supabase). The UI doesn\'t care which one it\'s using, and guest progress migrates into an account on sign-up.',
+                    '<strong>Spaced repetition engine:</strong> SM-2 written as pure, unit-tested functions, shared across the main course, kana and kanji. Kana cards learned in one mode count in the others.',
+                    '<strong>Error reporting that survives ad blockers:</strong> Sentry is lazy-loaded with named imports, which cut its bundle from about 151 KB to 33 KB gzipped. Reports go through a same-origin tunnel that only forwards to my Sentry project, and learner feedback shows "sent" only after delivery is confirmed.',
+                    '<strong>Privacy-first:</strong> no audio is recorded or stored, PII is stripped from error reports, accounts can be fully self-deleted, and the privacy policy is written in plain language (Philippine Data Privacy Act).'
+                ]
+            },
+            {
+                heading: 'Tech Stack',
+                list: [
+                    '<strong>Front end:</strong> vanilla JavaScript (ES modules), no framework; my own small DOM helper, hash-free screen router and session engine; Vite 5 for builds.',
+                    '<strong>Styling:</strong> hand-written CSS with design tokens (CSS custom properties) for colour, type, spacing and dark mode. Fonts: Bricolage Grotesque, Lexend, Noto Sans JP.',
+                    '<strong>Speech:</strong> Web Speech API (SpeechRecognition for answers, SpeechSynthesis for JLPT listening audio), plus custom kana/romaji normalisers for checking answers.',
+                    '<strong>Back end:</strong> Supabase — PostgreSQL with Row Level Security on every table, Supabase Auth (email + Google OAuth), a SECURITY DEFINER Postgres function for code redemption, a Deno Edge Function for secure account deletion, and SQL migrations.',
+                    '<strong>Hosting:</strong> Cloudflare Pages, with a Cloudflare Pages Function used as an error-reporting tunnel.',
+                    '<strong>Monitoring:</strong> Sentry. It is lazy-loaded, PII is scrubbed before sending, and reports go through a first-party tunnel so ad blockers don\'t drop them.',
+                    '<strong>Testing &amp; tooling:</strong> Node\'s built-in test runner for engine unit tests (scheduler, answer checking, course logic); Playwright for end-to-end checks and screenshots in light and dark mode; GitHub Actions (scheduled keep-alive job); Git/GitHub pull-request workflow.'
+                ]
+            }
+        ],
+        links: [
+            { label: 'Visit live site', url: '[LIVE URL]' },
+            { label: 'View code', url: '[GITHUB URL or "private repo"]', hideIf: 'private repo' }
+        ],
+        tags: ['JavaScript', 'Vite', 'HTML/CSS', 'Design systems', 'Accessibility', 'PWA', 'Web Speech API', 'Supabase', 'PostgreSQL', 'Row Level Security', 'Auth / OAuth', 'Edge Functions (Deno)', 'Cloudflare Pages', 'Sentry', 'Playwright', 'Unit testing', 'UX/UI design', 'Product design', 'Content design (Japanese curriculum)']
+    },
+
+    // ── Stamped
+    //    Card thumbnail uses the live site's og.jpg until you add your own.
+    //    Placeholder media — add these to public/assets/works/stamped/:
+    //      hero.png (phone mockup of the flight video; falls back to og.jpg until added)
+    //      demo.mp4 (plane flying — autoplays muted & looped), recap.png, editor.png
+    {
+        cat: 'Front-End',
+        link: 'https://stampedbygab.vercel.app',
+        tab: 'web',
+        title: 'Stamped',
+        subtitle: 'Your year of travel, as a flight video.',
+        coverImage: 'https://stampedbygab.vercel.app/og.jpg',
+        images: ['assets/works/stamped/hero.png'],
+        fallbackImage: 'https://stampedbygab.vercel.app/og.jpg',
+        desc: `Stamped turns the places you visited this year into a shareable flight video and recap image for TikTok and Reels. Add your countries, cities, islands and mountains, and watch a little plane fly your year across a 3D globe — all in the browser, no sign-up, and your photos never leave your phone.`,
+        sections: [
+            {
+                meta: [
+                    { label: 'Role', value: 'Solo — product idea, design, development, data and launch' },
+                    { label: 'Year', value: '2026' },
+                    { label: 'Type', value: 'Web app (mobile-first, works on desktop)' },
+                    { label: 'Status', value: 'Live' }
+                ]
+            },
+            {
+                heading: 'Overview',
+                text: [
+                    'Every December everyone posts a "year in review," but travel recaps usually mean hours in a video editor. Stamped makes one in about a minute. You type the places you went — from Tokyo to Mt Pulag — pick the months, add a few photos, and Stamped renders a flight video where a plane flies between your stops on a 3D globe, landing with a pin, a flag card and polaroids of your photos. It also creates a recap image with your route, the list of places, months and total kilometres flown.',
+                    'It\'s built for Filipino travelers first: the search knows Philippine provinces, towns, islands, mountains, falls and beaches (La Union, Siargao, Siquijor, Camiguin, Baguio spots, Mt Pulag, Mt Mariglem and thousands more), while still covering cities and countries worldwide.',
+                    'Everything runs in the browser. There is no backend and no account, and photos are processed on the device and never uploaded.'
+                ]
+            },
+            {
+                heading: 'See It in Action',
+                figures: [
+                    { video: 'assets/works/stamped/demo.mp4', caption: 'A little plane flying a year of travel across the 3D globe.', fit: 'contain' },
+                    { src: 'assets/works/stamped/recap.png', caption: 'The recap image: route, places, months and total kilometres flown.', fit: 'contain' },
+                    { src: 'assets/works/stamped/editor.png', caption: 'The trip editor.' }
+                ]
+            },
+            {
+                heading: 'Key Features',
+                list: [
+                    'One search box for countries, cities, provinces and tourist spots; accent-insensitive, ranks bigger and Philippine places first, understands "Baguio, PH"-style queries; data lazy-loads on first use',
+                    'Trip editor: drag-and-drop reordering (mouse + touch), up/down buttons, optional month per stop, "Sort by month," live summary ("1 country · 4 spots · 2,963 km")',
+                    'Up to 3 photos per stop, shown as polaroids in the video and as thumbnails in the recap',
+                    'Optional "Start &amp; end at home" with a separate home location; the flight takes off from and returns to home',
+                    '3D globe flight animation: camera frames each leg, the plane flies an arc with a dotted trail, visited countries fill in, short hops pan instead of fly',
+                    '3 themes (Day, Night, Pastel); 3 sizes (9:16, 4:5, 1:1); 3 lengths (Quick ~15s, Normal ~30s, Long ~60s)',
+                    'Video export to MP4 rendered offline frame-by-frame with a real progress bar (with a real-time recording fallback for older browsers)',
+                    'Recap image export (PNG)',
+                    'Share via the native share sheet, with download fallback',
+                    'Share link that encodes the whole trip in the URL (no photos) so friends can watch it in their browser',
+                    'Trip auto-saved on the device',
+                    'Accessible and mobile-first: labels, keyboard support, 44px touch targets, works down to 360px wide, respects reduced-motion',
+                    'Growth features: watermarked preview, a "follow to unlock" step before the first download (honor system), share prompt with hashtag, analytics events (no personal or place data collected)'
+                ]
+            },
+            {
+                heading: 'How It\'s Built',
+                list: [
+                    'One deterministic timeline function drives both the live preview and the video export, so what you preview is exactly what you download',
+                    'Videos are rendered offline at full resolution (e.g. 1080×1920) on an off-screen globe and encoded frame-by-frame, instead of screen-recording',
+                    '~30,000-place search index shipped as a ~700 KB gzipped file, loaded only when the search box is first used, with content-hash cache busting',
+                    'Privacy by design: photos are resized on-device (which also strips location metadata) and never leave the browser',
+                    'No backend at all — free to host and scales with no per-user cost'
+                ]
+            },
+            {
+                heading: 'Tech Stack',
+                list: [
+                    'Vite (build tool) + vanilla JavaScript (ES modules), no framework',
+                    'globe.gl + three.js (WebGL 3D globe, custom three.js lines/pins for the flight trail)',
+                    'WebCodecs VideoEncoder + mp4-muxer for in-browser MP4 encoding; MediaRecorder fallback',
+                    'Canvas 2D for overlays, polaroids, intro/outro cards and the recap image',
+                    'IndexedDB (photos) and localStorage (trip) for on-device storage',
+                    'Web Share API, Clipboard API, DecompressionStream (with fflate fallback) for the gzipped place data',
+                    'Node.js data pipeline that builds the place database from GeoNames (cities, Philippine provinces/municipalities, natural features) plus a hand-curated list of popular Philippine spots',
+                    'Natural Earth country shapes (world-atlas + topojson-client); NASA Blue Marble / Black Marble textures, bundled locally',
+                    'Vercel (static hosting) + Vercel Web Analytics',
+                    'Playwright for automated browser testing during development',
+                    'Fonts: Fraunces + DM Sans'
+                ]
+            },
+            {
+                heading: 'Design',
+                text: 'Warm, playful "travel stamp" look: cream background, ink navy, pink and butter-yellow accents, serif display headings (Fraunces) with a clean sans (DM Sans), rounded cards and pill buttons.'
+            },
+            {
+                heading: 'Follow Along',
+                text: 'TikTok <a href="https://www.tiktok.com/@bitsofgab" target="_blank" rel="noopener">@bitsofgab</a> · Instagram <a href="https://www.instagram.com/bitsofgab_" target="_blank" rel="noopener">@bitsofgab_</a> · #StampedByGab'
+            },
+            {
+                small: true,
+                text: 'City data © GeoNames (CC BY 4.0) · Country shapes: Natural Earth · Earth imagery: NASA Blue Marble / Black Marble · Globe: globe.gl'
+            }
+        ],
+        links: [
+            { label: 'Try it live', url: 'https://stampedbygab.vercel.app' }
+        ],
+        tags: ['Web app', 'JavaScript', 'WebGL', 'three.js', 'globe.gl', 'WebCodecs', 'Canvas', 'Vite', 'Vercel', 'data visualization', 'maps', 'travel', 'video generation', 'privacy-first', 'mobile-first', 'Philippines']
+    },
+
+    // ── Impackful K9
     {
         cat: 'Full-Stack',
         link: 'https://impackfulk9.vercel.app/',

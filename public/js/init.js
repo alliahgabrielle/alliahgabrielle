@@ -58,7 +58,10 @@ function buildWorksGrids() {
             onerror="this.parentElement.innerHTML='<div class=work-img-placeholder>✦</div>'">` :
         `<div class="work-img-placeholder">✦</div>`;
 
-      const tagsHtml = p.tags.map(t => `<span class="tag">${t}</span>`).join('');
+      // Long tag lists show the first 6 on the card; the modal shows them all
+      const cardTags = p.tags.length > 8 ? p.tags.slice(0, 6) : p.tags;
+      const moreTag = p.tags.length > cardTags.length ? `<span class="tag">+${p.tags.length - cardTags.length} more</span>` : '';
+      const tagsHtml = cardTags.map(t => `<span class="tag">${t}</span>`).join('') + moreTag;
 
       // Video gets a "View Gallery" label on hover instead of arrow
       const overlayLabel = tab === 'video' ?

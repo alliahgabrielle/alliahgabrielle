@@ -7,6 +7,7 @@
 // ────────────────────────────────────────────
 let galImages = [];
 let galIdx = 0;
+let galFallback = '';
 
 function openModal(i) {
   const p = PROJECTS[i];
@@ -27,7 +28,9 @@ function openModal(i) {
 
   // Live link — only for web projects
   const linkEl = document.getElementById('mLiveLink');
-  if (p.tab === 'web' && linkEl) {
+  if (linkEl && p.links) {
+    linkEl.innerHTML = buildModalLinks(p.links);
+  } else if (p.tab === 'web' && linkEl) {
     if (p.link) {
       linkEl.innerHTML = `<a href="${p.link}" target="_blank" rel="noopener" class="modal-live-btn">
         View Live
@@ -41,40 +44,62 @@ function openModal(i) {
     } else {
       linkEl.innerHTML = `<span class="modal-live-unavailable">🔒 Not available to public</span>`;
     }
-  } else if (linkEl && p.links) {
-    linkEl.innerHTML = `<div class="modal-links">${p.links.map(l => {
-      const ext = l.url && l.url !== '#' ? ' target="_blank" rel="noopener"' : '';
-      return `<a href="${l.url}"${ext} class="modal-live-btn">${l.label}</a>`;
-    }).join('')}</div>`;
   } else if (linkEl) {
     linkEl.innerHTML = ''; // hide for uiux
   }
 
   galImages = p.images.length ? p.images : [''];
   galIdx = 0;
+  galFallback = p.fallbackImage || '';
+  document.getElementById('modalImg').style.objectFit = p.galleryFit || '';
   updateGallery();
 
   document.getElementById('worksModal').classList.add('open');
   document.body.style.overflow = 'hidden';
 }
 
-// ── Builds optional detail sections (heading + text / list / screenshots)
+// ── Builds optional detail sections
+//    { heading, text (string or array of paragraphs), list, figures, meta, small }
 function buildModalSections(sections) {
   if (!sections || !sections.length) return '';
+  const placeholder = `this.parentElement.innerHTML='<div class=work-img-placeholder>✦</div>'`;
   return sections.map(s => {
     let body = '';
-    if (s.text) body += `<p class="modal-section-text">${s.text}</p>`;
+    if (s.meta) body += `<dl class="modal-meta">${s.meta.map(m =>
+      `<div><dt>${m.label}</dt><dd>${m.value}</dd></div>`).join('')}</dl>`;
+    if (s.text) body += [].concat(s.text).map(t => `<p class="modal-section-text">${t}</p>`).join('');
     if (s.list) body += `<ul class="modal-section-list">${s.list.map(li => `<li>${li}</li>`).join('')}</ul>`;
-    if (s.figures) body += s.figures.map(f => `
+    if (s.figures) body += s.figures.map(f => {
+      const fit = f.fit ? ` style="object-fit:${f.fit};object-position:center"` : '';
+      const media = f.video ?
+        `<video src="${f.video}" autoplay muted loop playsinline preload="metadata" aria-label="${f.caption}"${fit}
+            onerror="${placeholder}"></video>` :
+        `<img src="${f.src}" alt="${f.caption}" loading="lazy"${fit} onerror="${placeholder}">`;
+      return `
       <figure class="modal-figure">
-        <div class="modal-figure-img">
-          <img src="${f.src}" alt="${f.caption}" loading="lazy"
-            onerror="this.parentElement.innerHTML='<div class=work-img-placeholder>✦</div>'">
-        </div>
+        <div class="modal-figure-img">${media}</div>
         <figcaption>${f.caption}</figcaption>
-      </figure>`).join('');
-    return `<div class="modal-section"><h4 class="modal-section-heading">${s.heading}</h4>${body}</div>`;
+      </figure>`;
+    }).join('');
+    const heading = s.heading ? `<h4 class="modal-section-heading">${s.heading}</h4>` : '';
+    return `<div class="modal-section${s.small ? ' modal-section-small' : ''}">${heading}${body}</div>`;
   }).join('');
+}
+
+// ── Builds the button row for projects with a links list.
+//    A url still written as a [PLACEHOLDER] shows as a disabled button;
+//    hideIf hides the button when the url equals that value (e.g. 'private repo').
+function buildModalLinks(links) {
+  const html = links
+    .filter(l => !(l.hideIf && l.url === l.hideIf))
+    .map(l => {
+      if (!l.url || l.url.startsWith('[')) {
+        return `<span class="modal-live-btn modal-live-btn-disabled" title="Link coming soon">${l.label}</span>`;
+      }
+      const ext = l.url !== '#' ? ' target="_blank" rel="noopener"' : '';
+      return `<a href="${l.url}"${ext} class="modal-live-btn">${l.label}</a>`;
+    }).join('');
+  return `<div class="modal-links">${html}</div>`;
 }
 
 // ── Opens the video editing full page
@@ -176,6 +201,10 @@ function updateGallery() {
     img.style.display = 'block';
     ph.style.display = 'none';
     img.onerror = () => {
+      if (galFallback && img.getAttribute('src') !== galFallback) {
+        img.src = galFallback;
+        return;
+      }
       img.style.display = 'none';
       ph.style.display = 'flex';
     };
@@ -188,6 +217,7 @@ function updateGallery() {
 }
 
 function closeWorksModal() {
+  document.querySelectorAll('#mSections video').forEach(v => v.pause());
   document.getElementById('worksModal').classList.remove('open');
   document.body.style.overflow = '';
 }

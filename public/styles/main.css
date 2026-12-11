@@ -2338,6 +2338,88 @@ VA & SOCIAL MEDIA — card subtitle + detail sections
 	gap: .6rem;
 }
 
+.modal-live-btn-disabled {
+	opacity: .45;
+	cursor: not-allowed;
+}
+
+.modal-live-btn-disabled:hover {
+	opacity: .45;
+}
+
+/* Project facts (Role / Year / Type / Status) */
+.modal-meta {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	gap: .75rem;
+}
+
+.modal-meta div {
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: .75rem;
+	padding: .85rem 1rem;
+}
+
+.modal-meta dt {
+	font-family: var(--font-ui);
+	font-size: .6rem;
+	font-weight: 700;
+	letter-spacing: .15em;
+	text-transform: uppercase;
+	color: var(--ivory3);
+	margin-bottom: .35rem;
+}
+
+.modal-meta dd {
+	font-family: var(--font-ui);
+	font-size: .78rem;
+	color: var(--ivory2);
+	line-height: 1.5;
+}
+
+.modal-section-text + .modal-section-text {
+	margin-top: .85rem
+}
+
+.modal-section-text a {
+	color: var(--accent);
+	text-decoration: none;
+	border-bottom: 1px solid rgba(var(--accent-rgb), .4);
+}
+
+.modal-section-text a:hover {
+	border-bottom-color: var(--accent)
+}
+
+.modal-section-list strong,
+.modal-section-text strong {
+	color: var(--ivory);
+	font-weight: 600
+}
+
+.modal-section-list code {
+	font-size: .82em;
+	background: var(--surface2);
+	border: 1px solid var(--border);
+	border-radius: .3rem;
+	padding: .05rem .35rem;
+}
+
+.modal-figure-img video {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.modal-section-small .modal-section-text {
+	font-family: var(--font-ui);
+	font-size: .7rem;
+	color: var(--ivory3);
+	line-height: 1.6;
+}
+
 /* ════════════════════════════
 GRAPHIC DESIGN LIGHTBOX
 ════════════════════════════ */
